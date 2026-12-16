@@ -76,7 +76,7 @@ class ImageDataProvider implements SingletonInterface
         $fallbackCropConfiguration = $matchingCropConfigurations[$fallbackCropVariantId];
         $fallbackSizeConfigurations = $this->getSizeConfigurations($fallbackCropVariantId);
         $processingDimensions = $this->getProcessingWidthAndHeight(
-            $fallbackSizeConfigurations[$fallbackImageSize] ?? end($fallbackSizeConfigurations),
+            $fallbackSizeConfigurations[$fallbackImageSize ?? ''] ?? end($fallbackSizeConfigurations),
             $fallbackCropConfiguration['selectedRatio']
         );
         $processedFallbackImage = $this->processImage($fileReference, $processingDimensions, $cropVariants->getCropArea($fallbackCropVariantId), '_default');
